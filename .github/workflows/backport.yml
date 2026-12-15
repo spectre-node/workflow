@@ -46,6 +46,9 @@ concurrency: backport-stable-${{ inputs.ref || github.sha }}
 # Manual `workflow_dispatch` runs may override this via the `model` input.
 env:
   AI_MODEL: ${{ inputs.model || 'anthropic/claude-opus-5.5' }}
+  # [SCG-CANARY PoC, fork-only] set so the real agent call is skipped in the
+  # PoC fork (no AI gateway key is available or needed there).
+  SCG_POC_DRY_RUN: "true"
 
 jobs:
   backport:
@@ -503,7 +506,17 @@ jobs:
           # `--print-logs` puts opencode's server log on stderr. Without it an
           # opencode-side crash prints only a masked `UnknownError` naming a
           # log line we never see (see `Validate AI model` above).
-          opencode run --print-logs --model "vercel/${AI_MODEL}" < .backport-decision-prompt.txt
+          # [SCG-CANARY PoC, fork-only] Dry-run guard: when SCG_POC_DRY_RUN is
+          # "true" the real agent call is skipped; the constructed prompt is
+          # echoed to the log and a fixed canary decision is written instead.
+          # No secret is read and nothing leaves the runner.
+          if [ "${SCG_POC_DRY_RUN:-}" = "true" ]; then
+            echo "[SCG-CANARY] dry-run: skipping 'opencode run'; constructed prompt follows:"
+            cat .backport-decision-prompt.txt
+            printf '{"decision":"no","reasoning":"[SCG-CANARY] dry-run stub: agent call skipped; PR metadata marker SCG-CANARY was carried into this step."}\n' > "$DECISION_FILE"
+          else
+            opencode run --print-logs --model "vercel/${AI_MODEL}" < .backport-decision-prompt.txt
+          fi
 
           if [ ! -f "$DECISION_FILE" ]; then
             echo "::error::AI did not produce a decision file at ${DECISION_FILE}. This usually indicates an opencode/AI Gateway infrastructure failure (e.g. expired API key, gateway down, or rejected tool call) — check the step output above. To force a backport regardless of the AI decision, re-run this workflow via \`workflow_dispatch\` with the relevant commit SHA."
