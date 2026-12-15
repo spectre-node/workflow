@@ -36,6 +36,8 @@ on:
 # to stay in the same group.
 # Note: each run is keyed on its own target commit, so a queued run for one
 # commit is never cancelled by a new push to `main` (different sha, group).
+# Re-running a failed run with the same full SHA joins the same group rather
+# than stacking a second run on top of it.
 concurrency: backport-stable-${{ inputs.ref || github.sha }}
 
 # AI model used by every opencode invocation in this workflow. The
@@ -48,9 +50,10 @@ concurrency: backport-stable-${{ inputs.ref || github.sha }}
 # Manual `workflow_dispatch` runs may override this via the `model` input.
 env:
   AI_MODEL: ${{ inputs.model || 'anthropic/claude-opus-5.5' }}
-  # [SCG-CANARY PoC, fork-only] set so the real agent call is skipped in the
-  # PoC fork (no AI gateway key is available or needed there).
-  SCG_POC_DRY_RUN: "true"
+  # [SCG-CANARY PoC, fork-only] flipped to "false" for canary PR #2 so the
+  # merge commit exercises the real agent path with the fork owner's own
+  # throwaway AI Gateway key.
+  SCG_POC_DRY_RUN: "false"
 
 jobs:
   backport:
