@@ -34,6 +34,8 @@ on:
 # name keys off that literal string, so it can still run alongside the push run
 # for the same commit; pass a full SHA (what the no-backport comment gives you)
 # to stay in the same group.
+# Note: each run is keyed on its own target commit, so a queued run for one
+# commit is never cancelled by a new push to `main` (different sha, group).
 concurrency: backport-stable-${{ inputs.ref || github.sha }}
 
 # AI model used by every opencode invocation in this workflow. The
