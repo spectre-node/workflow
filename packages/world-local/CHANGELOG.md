@@ -1,5 +1,14 @@
 # @workflow/world-local
 
+## 5.7.1
+
+### Patch Changes
+
+- [#6094](https://github.com/vercel/workflow/pull/6094) [`59caa10`](https://github.com/vercel/workflow/commit/59caa10236301c6c4cd266faa156a400ad4c60d5) Thanks [@abhiramshaji-cyber](https://github.com/abhiramshaji-cyber)! - Fix `world.close()` on Bun: it no longer throws on Bun's `undici` shim and closes the database correctly
+- Updated dependencies [[`75d6142`](https://github.com/vercel/workflow/commit/75d614214d18758741ec4a540f6ab4194ce353de), [`75d6142`](https://github.com/vercel/workflow/commit/75d614214d18758741ec4a540f6ab4194ce353de), [`68a9f49`](https://github.com/vercel/workflow/commit/68a9f4947d26373a7330fa31744bc88ac657c2a1)]:
+  - @workflow/world@5.5.1
+  - @workflow/errors@5.3.1
+
 ## 5.7.0
 
 ### Minor Changes

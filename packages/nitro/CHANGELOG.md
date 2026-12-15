@@ -1,5 +1,19 @@
 # @workflow/nitro
 
+## 5.0.25
+
+### Patch Changes
+
+- [#4974](https://github.com/vercel/workflow/pull/4974) [`1c31007`](https://github.com/vercel/workflow/commit/1c3100704c9a30c7699687d742d49d8d0a907b52) Thanks [@TooTallNate](https://github.com/TooTallNate)! - Use the shared chunk-relative flow asset helpers from `@workflow/builders`.
+
+- [#4960](https://github.com/vercel/workflow/pull/4960) [`329879b`](https://github.com/vercel/workflow/commit/329879baba3cfbda70732a09a1e74c6298fca934) Thanks [@TooTallNate](https://github.com/TooTallNate)! - Ship the prebuilt QuickJS baseline snapshot with the server build.
+- Updated dependencies [[`f56d8fa`](https://github.com/vercel/workflow/commit/f56d8fa770b1fe8ffc288ad87c99cdc0d473451e), [`1c31007`](https://github.com/vercel/workflow/commit/1c3100704c9a30c7699687d742d49d8d0a907b52), [`1c31007`](https://github.com/vercel/workflow/commit/1c3100704c9a30c7699687d742d49d8d0a907b52), [`ccfa2d2`](https://github.com/vercel/workflow/commit/ccfa2d208daf0e95a2a4f43a74ffa51f2ca1b0f3), [`329879b`](https://github.com/vercel/workflow/commit/329879baba3cfbda70732a09a1e74c6298fca934), [`75d6142`](https://github.com/vercel/workflow/commit/75d614214d18758741ec4a540f6ab4194ce353de), [`75d6142`](https://github.com/vercel/workflow/commit/75d614214d18758741ec4a540f6ab4194ce353de), [`4e09f30`](https://github.com/vercel/workflow/commit/4e09f30557eb0584aadfee7b9f8f7ea75e157863), [`c111c04`](https://github.com/vercel/workflow/commit/c111c0447af5c128468d77680117cf14a6e15bac), [`77c1ade`](https://github.com/vercel/workflow/commit/77c1aded436fb5e23ac3818cfd86ee1ba57e08b0), [`75d6142`](https://github.com/vercel/workflow/commit/75d614214d18758741ec4a540f6ab4194ce353de), [`68a9f49`](https://github.com/vercel/workflow/commit/68a9f4947d26373a7330fa31744bc88ac657c2a1), [`921c88c`](https://github.com/vercel/workflow/commit/921c88cac69398ee9f583400126ebe95497e69fb)]:
+  - @workflow/builders@5.3.0
+  - @workflow/vite@5.1.0
+  - @workflow/core@5.12.0
+  - @workflow/rollup@5.0.25
+  - @workflow/web@5.6.7
+
 ## 5.0.24
 
 ### Patch Changes

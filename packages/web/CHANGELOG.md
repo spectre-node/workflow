@@ -1,5 +1,12 @@
 # @workflow/web
 
+## 5.6.7
+
+### Patch Changes
+
+- Updated dependencies [[`59caa10`](https://github.com/vercel/workflow/commit/59caa10236301c6c4cd266faa156a400ad4c60d5)]:
+  - @workflow/world-local@5.7.1
+
 ## 5.6.6
 
 ### Patch Changes

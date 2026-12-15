@@ -1,5 +1,34 @@
 # @workflow/core
 
+## 5.12.0
+
+### Minor Changes
+
+- [#4946](https://github.com/vercel/workflow/pull/4946) [`75d6142`](https://github.com/vercel/workflow/commit/75d614214d18758741ec4a540f6ab4194ce353de) Thanks [@TooTallNate](https://github.com/TooTallNate)! - Make the QuickJS baseline snapshot reproducible, compress per-run VM snapshots against it as a zstd dictionary, and accept a baseline prebuilt at build time via `workflowEntrypoint(code, { quickjsBaseline })`.
+
+### Patch Changes
+
+- [#5973](https://github.com/vercel/workflow/pull/5973) [`ccfa2d2`](https://github.com/vercel/workflow/commit/ccfa2d208daf0e95a2a4f43a74ffa51f2ca1b0f3) Thanks [@VaguelySerious](https://github.com/VaguelySerious)! - A step that catches a rejected `getWritable()` write or close and returns normally now completes instead of failing on that stream's error.
+
+- [#4960](https://github.com/vercel/workflow/pull/4960) [`329879b`](https://github.com/vercel/workflow/commit/329879baba3cfbda70732a09a1e74c6298fca934) Thanks [@TooTallNate](https://github.com/TooTallNate)! - Read the prebuilt QuickJS baseline heap from a file shipped with the flow route (`workflowEntrypoint(code, { quickjsBaseline, loadAsset })`), falling back to building it in memory.
+
+- [#6050](https://github.com/vercel/workflow/pull/6050) [`4e09f30`](https://github.com/vercel/workflow/commit/4e09f30557eb0584aadfee7b9f8f7ea75e157863) Thanks [@pranaygp](https://github.com/pranaygp)! - Stop sending a step's queue message before the step exists when its creation is refused under heavy concurrent writes, which caused `Step ... has no creation event` retries
+
+- [#6105](https://github.com/vercel/workflow/pull/6105) [`c111c04`](https://github.com/vercel/workflow/commit/c111c0447af5c128468d77680117cf14a6e15bac) Thanks [@TooTallNate](https://github.com/TooTallNate)! - Update `quickjs-wasi` to 3.8.0 for faster QuickJS host↔guest string conversion
+
+- [#6120](https://github.com/vercel/workflow/pull/6120) [`77c1ade`](https://github.com/vercel/workflow/commit/77c1aded436fb5e23ac3818cfd86ee1ba57e08b0) Thanks [@TooTallNate](https://github.com/TooTallNate)! - Ship the QuickJS engine and its four extensions as server files where supported. Load and compile them only on the first QuickJS run.
+
+- [#4946](https://github.com/vercel/workflow/pull/4946) [`75d6142`](https://github.com/vercel/workflow/commit/75d614214d18758741ec4a540f6ab4194ce353de) Thanks [@TooTallNate](https://github.com/TooTallNate)! - Record the live QuickJS heap size on snapshot saves.
+
+- [#4963](https://github.com/vercel/workflow/pull/4963) [`68a9f49`](https://github.com/vercel/workflow/commit/68a9f4947d26373a7330fa31744bc88ac657c2a1) Thanks [@TooTallNate](https://github.com/TooTallNate)! - Record the uncompressed heap size on QuickJS snapshot saves.
+
+- [#5954](https://github.com/vercel/workflow/pull/5954) [`921c88c`](https://github.com/vercel/workflow/commit/921c88cac69398ee9f583400126ebe95497e69fb) Thanks [@VaguelySerious](https://github.com/VaguelySerious)! - Speed up CPU-bound workflow code by running it in a non-contextified `node:vm` global
+- Updated dependencies [[`75d6142`](https://github.com/vercel/workflow/commit/75d614214d18758741ec4a540f6ab4194ce353de), [`75d6142`](https://github.com/vercel/workflow/commit/75d614214d18758741ec4a540f6ab4194ce353de), [`75d6142`](https://github.com/vercel/workflow/commit/75d614214d18758741ec4a540f6ab4194ce353de), [`68a9f49`](https://github.com/vercel/workflow/commit/68a9f4947d26373a7330fa31744bc88ac657c2a1), [`68a9f49`](https://github.com/vercel/workflow/commit/68a9f4947d26373a7330fa31744bc88ac657c2a1), [`59caa10`](https://github.com/vercel/workflow/commit/59caa10236301c6c4cd266faa156a400ad4c60d5)]:
+  - @workflow/world@5.5.1
+  - @workflow/world-vercel@5.12.0
+  - @workflow/world-local@5.7.1
+  - @workflow/errors@5.3.1
+
 ## 5.11.0
 
 ### Minor Changes
